@@ -1,0 +1,154 @@
+/* Hallmark · theme: custom · shape: app screen · posture: restrained · hero: stage · surface: absolute
+   珠江入海 · 广州 3D 城市沙盘：全屏 WebGL 画布，无 nav/footer 页面镶边，UI 仅加载与操作引导。 */
+:root {
+  --upgrade-ui-bg: #17241f;
+  --upgrade-ui-text: #f0f1e9;
+  --upgrade-ui-muted: #c6d0c6;
+  --upgrade-ui-line: #738479;
+  --upgrade-ui-accent: #c8d9b9;
+  --upgrade-ui-font: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+
+  /* Stage palettes: literals lifted into the token block (hallmark 48). */
+  --night-bg: #050b0e;
+  --night-text: #d7e0d8;
+  --night-vignette: rgba(0, 6, 9, .34);
+  --coc-sky: #8ed4e8;
+  --dream-bg: #0c171d;
+  --dream-haze-mid: rgba(1, 7, 10, .52);
+  --dream-haze-deep: rgba(1, 5, 8, .72);
+  --dream-band-top: rgba(2, 9, 14, .22);
+  --dream-band-clear: rgba(2, 7, 9, 0);
+  --dream-band-bottom: rgba(1, 5, 8, .35);
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: clip;
+  background: var(--night-bg);
+}
+
+body {
+  touch-action: none;
+  overscroll-behavior: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* A photographic edge falloff keeps the eye on the river and tower without
+   adding any screen UI. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(118% 82% at 50% 46%, rgba(0, 0, 0, 0) 48%, var(--night-vignette) 100%);
+}
+
+/* Optional toy-village rendering direction: clear sky, no photographic falloff. */
+body[data-style="coc"] {
+  background: var(--coc-sky);
+}
+
+body[data-style="coc"]::after {
+  display: none;
+}
+
+body[data-style="coc"] #upgrade-scene {
+  filter: saturate(1.2) contrast(1.02) brightness(1.04);
+}
+
+/* Dream/collection look from the reference: a lit miniature stage floating in
+   a dark teal-blue surround, with a stronger edge falloff and warm windows. */
+body[data-style="dream"] {
+  background: var(--dream-bg);
+}
+
+body[data-style="dream"]::after {
+  z-index: 2;
+  background:
+    radial-gradient(92% 66% at 50% 45%, rgba(0, 0, 0, 0) 38%, var(--dream-haze-mid) 86%, var(--dream-haze-deep) 100%),
+    linear-gradient(180deg, var(--dream-band-top), var(--dream-band-clear) 30%, var(--dream-band-clear) 70%, var(--dream-band-bottom));
+}
+
+body[data-style="dream"] #upgrade-scene {
+  filter: saturate(1.12) contrast(1.06) brightness(1.02);
+}
+
+#upgrade-scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+#upgrade-scene:active {
+  cursor: grabbing;
+}
+
+#upgrade-fatal {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  padding: 32px;
+  color: var(--night-text);
+  background: var(--night-bg);
+  font: 14px/1.7 ui-sans-serif, system-ui, sans-serif;
+  text-align: center;
+}
+
+#upgrade-fatal[hidden] {
+  display: none;
+}
+
+noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  color: var(--night-text);
+  background: var(--night-bg);
+  font: 14px/1.7 ui-sans-serif, system-ui, sans-serif;
+}
+#upgrade-loading, #upgrade-guide {
+  position: fixed; z-index: 3; box-sizing: border-box;
+  color: var(--upgrade-ui-text); background: var(--upgrade-ui-bg);
+  border: 1px solid var(--upgrade-ui-line); border-radius: 4px;
+  font: .875rem/1.5 var(--upgrade-ui-font);
+}
+#upgrade-loading {
+  inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+  display: grid; gap: .35rem; width: max-content; max-width: calc(100% - 2rem);
+  padding: .85rem 1.15rem; text-align: center; pointer-events: none;
+}
+#upgrade-loading strong { font-size: 1rem; }
+#upgrade-loading span, #upgrade-guide p { color: var(--upgrade-ui-muted); }
+#upgrade-guide {
+  left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom));
+  display: flex; align-items: center; gap: .5rem .85rem; flex-wrap: wrap;
+  max-width: min(27rem, calc(100% - 24px)); padding: .45rem .65rem .45rem .85rem;
+  pointer-events: none;
+}
+#upgrade-guide p { margin: .2rem 0 0; }
+#dismiss-guide {
+  pointer-events: auto; min-height: 44px; padding: .35rem .65rem;
+  border: 1px solid var(--upgrade-ui-line); border-radius: 3px;
+  color: inherit; background: transparent; font: inherit; cursor: pointer;
+}
+#dismiss-guide:hover { color: var(--upgrade-ui-bg); background: var(--upgrade-ui-accent); }
+#dismiss-guide:focus-visible { outline: 2px solid var(--upgrade-ui-accent); outline-offset: 2px; }
+#upgrade-loading[hidden], #upgrade-guide[hidden], #upgrade-guide .guide-touch { display: none; }
+@media (pointer: coarse) {
+  #upgrade-guide .guide-mouse { display: none; }
+  #upgrade-guide .guide-touch { display: block; }
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="在珠江边探索广州产业集群的八座概念地标。">
+<title>广州产业集群 · 珠江图景</title>
+<link rel="icon" type="image/svg+xml" href="./assets/atlas-mark.svg">
+<link rel="stylesheet" href="./atlas.css">
+<link rel="stylesheet" href="./building-video.css">
+<link rel="stylesheet" href="./atlas-skin.css">
+<script type="module" src="./atlas.js"></script>
+</head>
+<body>
+<main id="atlas" aria-label="广州产业集群交互沙盘">
+  <div id="viewport" aria-label="城市底图：拖动平移，滚轮缩放" tabindex="0">
+    <div id="world">
+      <img id="plate" src="./assets/guangzhou-atlas-river.webp" alt="广州产业集群概念微缩城市，珠江沿画面右侧流过">
+      <div id="beacon" aria-hidden="true"><i></i><b></b><span></span><div id="sparks"></div></div>
+      <div id="hotspots" aria-label="企业热点"></div>
+    </div>
+  </div>
+  <div class="atlas-top">
+  <header class="mast">
+    <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 23c4-3 7 3 11 0s7 3 15-2M3 28c4-3 7 3 11 0s7 3 15-2M7 17V9h5v8m3 0V5h5v12m3 0v-6h4v6"/></svg>
+    <div><h1>广州产业集群</h1><p>珠江图景</p></div>
+  </header>
+  <nav class="atlas-nav" aria-label="沙盘视图">
+    <a class="other-view world-link glass" target="_top" href="../city-world/world-upgrade.html?style=coc&amp;asset=blender&amp;look=painted&amp;detail=natural&amp;life=1&amp;craft=3&amp;art=unified&amp;view=overview">进入 3D 沙盘</a>
+  </nav>
+  </div>
+  <div id="loadError" class="glass" hidden>城市底图未能加载。请刷新重试。</div>
+  <details class="directory glass" id="directory">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11 12 5l9 6-9 6-9-6Z M3 15l9 6 9-6"/></svg><strong>探索产业集群</strong><span aria-hidden="true">08</span></summary>
+    <ol id="companies"></ol>
+  </details>
+  <div class="view-controls" aria-label="地图操作">
+    <button class="glass" id="zoomIn" aria-label="放大" title="放大">+</button>
+    <button class="glass" id="zoomOut" aria-label="缩小" title="缩小">−</button>
+    <button class="glass" id="reset" aria-label="回到总览" title="回到总览"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 10V5h5m4 0h5v5m0 4v5h-5m-4 0H5v-5"/></svg></button>
+  </div>
+  <aside id="detail" hidden aria-label="企业详情">
+    <button id="closeDetail" aria-label="关闭企业详情">×</button>
+    <figure class="building-media" id="detailMedia">
+      <video controls muted loop playsinline preload="none"></video>
+      <figcaption>概念楼体短片</figcaption>
+      <div class="building-media__error" hidden>短片暂时无法播放</div>
+    </figure>
+    <div class="detail-body">
+      <img id="logo" alt="">
+      <p id="en"></p>
+      <h2 id="company"></h2>
+      <p id="description"></p>
+      <p id="tags"></p>
+      <button id="returnMap">回到总览</button>
+    </div>
+  </aside>
+  <footer class="caption">概念沙盘 · 企业位置为示意</footer>
+</main>
+</body>
+</html>

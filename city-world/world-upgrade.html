@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>珠江入海 · 广州</title>
+    <meta name="description" content="沿珠江展开的广州实时三维沙盘：白云山、珠江、广州塔、珠江新城双塔、西关骑楼与下游港口。" />
+    <meta name="theme-color" content="#050b0e" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050b0e'/%3E%3Cpath d='M4 23c5-4 8 2 13-1s7 1 11-1' stroke='%2389aeb3' stroke-width='1.4' fill='none'/%3E%3Cpath d='M18 6v14M15 6h6M14 20h8' stroke='%23e5c58e' stroke-width='1.1'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./world-upgrade.css" />
+    <link rel="stylesheet" href="./river-tour.css" />
+    <link rel="stylesheet" href="./building-info.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/build/three.module.js",
+          "three/addons/": "./vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <canvas id="upgrade-scene" aria-label="广州珠江三维夜景沙盘。拖动旋转，滚轮或双指缩放，右键平移；点击企业实体招牌查看局部高亮。"></canvas>
+    <div id="upgrade-loading" role="status" aria-live="polite">
+      <strong>珠江入海</strong>
+      <span>正在加载广州城市沙盘…</span>
+    </div>
+    <aside id="upgrade-guide" aria-label="沙盘操作提示" hidden>
+      <div>
+        <strong>探索广州城市沙盘</strong>
+        <p class="guide-mouse">拖动旋转，滚轮缩放，右键平移 · 1 总览 / 2 样板区</p>
+        <p class="guide-touch">单指旋转，双指缩放或平移</p>
+      </div>
+      <button type="button" id="dismiss-guide">知道了</button>
+    </aside>
+    <noscript>请启用 JavaScript 后查看这座实时三维沙盘。</noscript>
+    <div id="upgrade-fatal" hidden>此页面需要 WebGL 2。请使用支持 WebGL 的现代浏览器打开。</div>
+    <script type="module">
+      import('./world-upgrade-main.js').catch((err) => {
+        document.getElementById('upgrade-loading').hidden = true;
+        const fatal = document.getElementById('upgrade-fatal');
+        if (fatal) {
+          fatal.hidden = false;
+          fatal.textContent = '沙盘未能启动：' + (err && err.message ? err.message : err);
+        }
+        console.error(err);
+      });
+    </script>
+  </body>
+</html>

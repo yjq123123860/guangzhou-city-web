@@ -1,0 +1,6 @@
+.building-media{position:relative;margin:0 0 12px;border-radius:12px;overflow:hidden;background:#26332c;color:#f4f8f2}
+.building-media video{display:block;width:100%;aspect-ratio:720 / 404;object-fit:cover;background:#26332c}
+.building-media figcaption{position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:999px;background:#1b2620d9;font-size:11px;line-height:1.4;pointer-events:none}
+.building-media__error{position:absolute;inset:0;display:grid;place-items:center;background:#26332c;font-size:13px}
+.building-media__error[hidden]{display:none}
+.card__close{z-index:1}

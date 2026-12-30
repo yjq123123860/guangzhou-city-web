@@ -1,0 +1,329 @@
+/* ============================================================
+   atlas-skin.css — 珠江图景 · 制图学皮肤
+   纯视觉覆盖层：不修改任何 HTML 结构或 JS 逻辑。
+   必须在 building-video.css 之后加载。
+   ============================================================ */
+
+:root {
+  --chart-ink: #162622;
+  --chart-paper: #ede9dc;
+  --chart-river: #3e7a70;
+  --chart-cinnabar: #b4472f;
+  --chart-mist: #b9c7bc;
+  --chart-line: rgba(237, 233, 220, .42);
+  --chart-line-soft: rgba(237, 233, 220, .16);
+  --chart-ink-line: rgba(22, 38, 34, .22);
+  --chart-serif: "Songti SC", "SimSun", "Noto Serif CJK SC", serif;
+  --chart-sans: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+}
+
+/* 图廓：双细线，替代满屏玻璃面板 */
+#atlas::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  z-index: 4;
+  border: 1px solid var(--chart-line);
+  outline: 1px solid var(--chart-line-soft);
+  outline-offset: 3px;
+  pointer-events: none;
+}
+
+/* 图签：纸白底、墨绿字、朱砂竖线、宋体标题 */
+.atlas-top .mast {
+  background: var(--chart-paper);
+  color: var(--chart-ink);
+  border: 1px solid var(--chart-ink);
+  border-left: 4px solid var(--chart-cinnabar);
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  padding: 10px 16px 10px;
+  gap: 12px;
+}
+.atlas-top .mast svg {
+  width: 30px;
+  height: 30px;
+  color: var(--chart-ink);
+  filter: none;
+}
+.atlas-top .mast h1 {
+  font-family: var(--chart-serif);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: .06em;
+  text-wrap: balance;
+}
+.atlas-top .mast p {
+  font-family: var(--chart-sans);
+  font-size: 10px;
+  letter-spacing: .14em;
+  color: var(--chart-river);
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--chart-ink-line);
+}
+
+/* 直角细线导航，去掉胶囊与箭头 */
+.atlas-top .other-view {
+  background: var(--chart-ink);
+  color: var(--chart-paper);
+  border: 1px solid var(--chart-paper);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  font-family: var(--chart-sans);
+  font-size: 12px;
+  letter-spacing: .08em;
+  padding-inline: 16px;
+  text-decoration: none;
+}
+.atlas-top .other-view:hover,
+.view-controls button:hover {
+  background: #2e443c;
+}
+
+/* 图例 / 索引：直角面板 */
+.directory,
+.directory summary {
+  background: var(--chart-ink);
+  color: var(--chart-paper);
+  border-color: var(--chart-paper);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.directory {
+  width: min(430px, 52vw);
+  padding: 0;
+}
+.directory summary {
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 12px 0 8px;
+}
+.directory summary svg {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: 1px solid var(--chart-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--chart-cinnabar);
+}
+.directory summary strong {
+  font-family: var(--chart-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-align: start;
+  white-space: nowrap;
+}
+.directory summary span {
+  color: var(--chart-cinnabar);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .1em;
+}
+.directory ol {
+  border: 1px solid var(--chart-paper);
+  border-radius: 0;
+  background: var(--chart-ink);
+  box-shadow: none;
+  padding: 4px;
+  counter-reset: legend;
+}
+.directory button {
+  border-radius: 0;
+  border-bottom: 1px solid var(--chart-line-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 8px 12px;
+  font-family: var(--chart-sans);
+  font-size: 13px;
+  counter-increment: legend;
+}
+.directory ol li:last-child button { border-bottom: 0; }
+.directory button::before {
+  content: counter(legend, decimal-leading-zero);
+  color: var(--chart-cinnabar);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  min-width: 20px;
+}
+.directory button::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--chart-line-soft);
+}
+
+/* 注记：取消胶囊，改为左下细线标签 */
+.caption {
+  left: 24px;
+  bottom: 78px;
+  transform: none;
+  width: fit-content;
+  max-width: 60vw;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--chart-line);
+  border-radius: 0;
+  padding: 6px 0 0;
+  color: var(--chart-paper);
+  font-family: var(--chart-sans);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .7);
+}
+
+/* 比例尺刻度条：直角、细分隔线 */
+.view-controls {
+  gap: 0;
+  border: 1px solid var(--chart-paper);
+  background: var(--chart-ink);
+}
+.view-controls button {
+  width: 46px;
+  height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--chart-line-soft);
+  border-radius: 0;
+  background: transparent;
+  color: var(--chart-paper);
+  font-size: 20px;
+}
+.view-controls button:last-child { border-bottom: 0; }
+
+/* 控制点：空心菱形，替代白色发光圆点 */
+.marker {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--chart-paper);
+  border-radius: 0;
+  background: rgba(22, 38, 34, .55);
+  box-shadow: none;
+}
+.marker::before {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--chart-paper);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: rotate(45deg);
+}
+.marker[data-id="wechat"]::before,
+.marker[aria-pressed="true"]::before {
+  background: var(--chart-cinnabar);
+  border-color: var(--chart-cinnabar);
+  box-shadow: none;
+}
+.marker[data-id="wechat"],
+.marker[aria-pressed="true"] { border-color: var(--chart-cinnabar); }
+.marker:hover { background: rgba(22, 38, 34, .8); }
+.marker span {
+  background: var(--chart-ink);
+  border: 1px solid var(--chart-paper);
+  border-radius: 0;
+  font-family: var(--chart-sans);
+}
+
+.marker[data-id="wechat"] { border-color: #b2ff82; }
+.marker[data-id="wechat"]::before { background: #c4ffae; border-color: #a6ffb0; box-shadow: 0 0 12px #93ff99; }
+
+/* 档案卡：直角、纸色、朱砂顶条、硬阴影 */
+#detail {
+  width: 340px;
+  background: var(--chart-paper);
+  color: var(--chart-ink);
+  border: 1px solid var(--chart-ink);
+  border-radius: 0;
+  box-shadow: 8px 8px 0 rgba(22, 38, 34, .28);
+  padding: 0;
+}
+#detail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--chart-cinnabar);
+}
+#closeDetail {
+  top: 18px;
+  right: 18px;
+  background: var(--chart-ink);
+  color: var(--chart-paper);
+  border-radius: 0;
+}
+.detail-body { padding: 22px 22px 24px; }
+#logo {
+  float: none;
+  display: block;
+  width: auto;
+  height: 34px;
+  margin: 0 0 16px;
+}
+#en {
+  font-family: var(--chart-sans);
+  font-size: 10px;
+  letter-spacing: .16em;
+  color: var(--chart-river);
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--chart-ink-line);
+}
+#company {
+  font-family: var(--chart-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  margin-top: 14px;
+}
+#description {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #33443c;
+  margin: 14px 0 10px;
+}
+#tags {
+  font-size: 11px;
+  color: var(--chart-river);
+  letter-spacing: .04em;
+  margin-bottom: 16px;
+}
+#returnMap {
+  background: var(--chart-ink);
+  color: var(--chart-paper);
+  border-radius: 0;
+  padding: 12px;
+  font-family: var(--chart-sans);
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+#loadError {
+  background: var(--chart-ink);
+  color: var(--chart-paper);
+  border: 1px solid var(--chart-paper);
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #beacon span { animation: none; }
+}
+
+/* 窄屏重排 */
+@media (max-width: 720px) {
+  #atlas::before { inset: 8px; }
+  .atlas-top .mast { padding: 8px 12px; }
+  .atlas-top .mast h1 { font-size: 18px; }
+  .caption { left: 12px; bottom: 74px; max-width: calc(100% - 78px); font-size: 10px; }
+  .directory { left: 12px; right: 60px; width: auto; bottom: 12px; }
+  .view-controls { right: 12px; bottom: 12px; }
+  #detail { left: 12px; right: 12px; width: auto; }
+  .directory ol { max-height: min(48dvh, 22rem); }
+}

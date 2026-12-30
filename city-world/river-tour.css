@@ -1,0 +1,8 @@
+/* Hallmark · built: existing Guangzhou city sandbox · redesign: polish · scope: component · copy: approved tour control */
+:root{--river-tour-paper:#f2f2ee;--river-tour-ink:#1e3f36;--river-tour-focus:#8a4f33}
+.river-tour-control{position:fixed;left:20px;top:20px;z-index:10;min-height:44px;padding:12px 20px;border:0;border-radius:3px;background:var(--river-tour-paper);color:var(--river-tour-ink);font:inherit;cursor:pointer}
+.river-tour-control:hover{background:var(--river-tour-ink);color:var(--river-tour-paper)}
+.river-tour-control:focus-visible{outline:3px solid var(--river-tour-focus);outline-offset:3px}
+.river-tour-control:active{transform:translateY(1px)}
+.river-tour-control:disabled{opacity:.5;cursor:default}
+@media(max-width:600px){.river-tour-control{left:12px;top:12px}}
